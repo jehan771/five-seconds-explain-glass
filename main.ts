@@ -18,6 +18,12 @@ if (trimmed !== LINE) {
 if ((LINE.match(/\./g) ?? []).length !== 1 || !LINE.endsWith(".")) {
   throw new Error("gate: must be exactly one sentence ending in a period");
 }
+if (!/glass/i.test(LINE)) {
+  throw new Error("gate: the excuse must be about the glass");
+}
+if (/\s{2,}/.test(LINE)) {
+  throw new Error("gate: double spacing wastes characters");
+}
 const banned = [/sorry/i, /apolog/i, /my fault/i, /i did it/i, /forgive/i];
 for (const re of banned) {
   if (re.test(LINE)) throw new Error(`gate: banned wording ${re}`);
